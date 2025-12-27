@@ -2,6 +2,7 @@ package com.example.authdemo.controller;
 
 import com.example.authdemo.dto.LoginRequest;
 import com.example.authdemo.dto.SignupRequest;
+import com.example.authdemo.jwt.JwtUtil;
 import com.example.authdemo.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -36,6 +37,12 @@ public class AuthController {
                 request.getPassword()
         );
 
-        return success ? "Login successful" : "Invalid credentials";
+        if (!success) {
+            throw new RuntimeException("Invalid credentials");
+        }
+
+        return JwtUtil.generateToken(request.getUsername());
     }
+
+
 }
